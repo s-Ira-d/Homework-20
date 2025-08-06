@@ -1,43 +1,24 @@
-document.addEventListener("DOMContentLoaded", function () {
-  const gallery = document.querySelector(".gallery");
-  const images = gallery.querySelectorAll("img");
-  let currentIndex = 0;
-  function scrollToImage(index) {
-    if (index < 0 || index >= images.length) return;
-
-    const image = images[index];
-    const left = image.offsetLeft;
-    gallery.scrollTo({
-      left: left,
-      behavior: "smooth",
-    });
+const gallery = document.querySelector(".gallery");
+document.addEventListener("keydown", (event) => {
+  const scrollAmount = 320;
+  if (event.key === "ArrowRight") {
+    gallery.scrollBy({ left: scrollAmount, behavior: "smooth" });
+  } else if (event.key === "ArrowLeft") {
+    gallery.scrollBy({ left: -scrollAmount, behavior: "smooth" });
   }
-  document.addEventListener("keydown", function (event) {
-    if (event.key === "ArrowRight") {
-      if (currentIndex < images.length - 1) {
-        currentIndex++;
-        scrollToImage(currentIndex);
-      }
-    } else if (event.key === "ArrowLeft") {
-      if (currentIndex > 0) {
-        currentIndex--;
-        scrollToImage(currentIndex);
-      }
-    }
-  });
 });
 
 const input = document.querySelector("#controls input");
-const createBtn = document.querySelector('[data-action="render"]');
+const renderBtn = document.querySelector('[data-action="render"]');
 const destroyBtn = document.querySelector('[data-action="destroy"]');
-const boxesContainer = document.getElementById("boxes");
-createBtn.addEventListener("click", () => {
-  const amount = parseInt(input.value, 10);
-  if (!isNaN(amount) && amount > 0) {
-    createBoxes(amount);
-  }
-});
-destroyBtn.addEventListener("click", destroyBoxes);
+const boxesContainer = document.querySelector("#boxes");
+
+function getRandomColor() {
+  const r = Math.floor(Math.random() * 256);
+  const g = Math.floor(Math.random() * 256);
+  const b = Math.floor(Math.random() * 256);
+  return `rgb(${r}, ${g}, ${b})`;
+}
 function createBoxes(amount) {
   destroyBoxes();
   const boxes = [];
@@ -55,9 +36,10 @@ function createBoxes(amount) {
 function destroyBoxes() {
   boxesContainer.innerHTML = "";
 }
-function getRandomColor() {
-  const r = Math.floor(Math.random() * 256);
-  const g = Math.floor(Math.random() * 256);
-  const b = Math.floor(Math.random() * 256);
-  return `rgb(${r}, ${g}, ${b})`;
-}
+renderBtn.addEventListener("click", () => {
+  const amount = Number(input.value);
+  if (amount > 0) {
+    createBoxes(amount);
+  }
+});
+destroyBtn.addEventListener("click", destroyBoxes);
